@@ -1,0 +1,212 @@
+[
+  {
+    "number": 1,
+    "title": "App closes when uploading a 20 MB photo",
+    "body": "Choosing a 20 MB JPEG from the gallery kills the app straight away. Small photos are fine. The log says OutOfMemoryError.",
+    "state": "open",
+    "url": null
+  },
+  {
+    "number": 2,
+    "title": "Uploads fail on slow mobile connections",
+    "body": "On 3G the progress bar reaches about 60% and then says the request timed out.",
+    "state": "open",
+    "url": null
+  },
+  {
+    "number": 3,
+    "title": "Photo thumbnails are rotated sideways",
+    "body": "Portrait pictures taken on a phone show up lying on their side in the gallery grid.",
+    "state": "closed",
+    "url": null
+  },
+  {
+    "number": 4,
+    "title": "Cannot log in after changing password",
+    "body": "I reset my password from the email link. The new one is rejected as incorrect, but the old one still works.",
+    "state": "open",
+    "url": null
+  },
+  {
+    "number": 5,
+    "title": "Two-factor code always rejected",
+    "body": "The six digit code from my authenticator is refused if the phone clock is a minute off.",
+    "state": "closed",
+    "url": null
+  },
+  {
+    "number": 6,
+    "title": "Logged out every time the browser restarts",
+    "body": "Remember me is ticked, but the session is gone after closing the browser.",
+    "state": "open",
+    "url": null
+  },
+  {
+    "number": 7,
+    "title": "Dark mode text is unreadable in settings",
+    "body": "Labels are dark grey on black in the settings screen.",
+    "state": "closed",
+    "url": null
+  },
+  {
+    "number": 8,
+    "title": "Search returns nothing for accented words",
+    "body": "Searching for cafe with an accent finds no results even though a note has that exact title.",
+    "state": "open",
+    "url": null
+  },
+  {
+    "number": 9,
+    "title": "Search is very slow with many notes",
+    "body": "With around 10,000 notes, every search takes over eight seconds.",
+    "state": "open",
+    "url": null
+  },
+  {
+    "number": 10,
+    "title": "Notifications arrive twice",
+    "body": "Each reminder pops up two times, a few seconds apart, on Android.",
+    "state": "open",
+    "url": null
+  },
+  {
+    "number": 11,
+    "title": "No push notifications on iOS",
+    "body": "After updating to the new version, alerts never appear although permission is granted.",
+    "state": "open",
+    "url": null
+  },
+  {
+    "number": 12,
+    "title": "Calendar events show the wrong time after daylight saving",
+    "body": "Meetings moved by one hour when the clocks changed.",
+    "state": "open",
+    "url": null
+  },
+  {
+    "number": 13,
+    "title": "Exported PDF is blank",
+    "body": "Export to PDF makes a file with the right number of pages, but all of them are white.",
+    "state": "closed",
+    "url": null
+  },
+  {
+    "number": 14,
+    "title": "CSV export breaks on commas",
+    "body": "A note title containing a comma is split into two columns in the spreadsheet.",
+    "state": "closed",
+    "url": null
+  },
+  {
+    "number": 15,
+    "title": "Battery drains overnight",
+    "body": "The app uses 30% battery in the background while the phone is idle.",
+    "state": "open",
+    "url": null
+  },
+  {
+    "number": 16,
+    "title": "Sync overwrites newer edits",
+    "body": "Editing the same note on a laptop and a tablet loses the most recent changes.",
+    "state": "open",
+    "url": null
+  },
+  {
+    "number": 17,
+    "title": "Deleted notes come back after sync",
+    "body": "Notes I removed reappear the next day on every device.",
+    "state": "open",
+    "url": null
+  },
+  {
+    "number": 18,
+    "title": "App freezes on startup without internet",
+    "body": "In airplane mode the splash screen never goes away.",
+    "state": "open",
+    "url": null
+  },
+  {
+    "number": 19,
+    "title": "Payment charged twice",
+    "body": "Tapping the pay button again while it was loading made two charges on my card.",
+    "state": "closed",
+    "url": null
+  },
+  {
+    "number": 20,
+    "title": "Discount code is not applied at checkout",
+    "body": "The coupon is accepted, but the total stays the same.",
+    "state": "open",
+    "url": null
+  },
+  {
+    "number": 21,
+    "title": "Keyboard covers the text box",
+    "body": "On small phones I cannot see what I type because the keyboard hides the input field.",
+    "state": "open",
+    "url": null
+  },
+  {
+    "number": 22,
+    "title": "Undo removes more than the last change",
+    "body": "Pressing Ctrl+Z once wipes the whole paragraph.",
+    "state": "open",
+    "url": null
+  },
+  {
+    "number": 23,
+    "title": "Pasting from Word keeps strange formatting",
+    "body": "Pasted text has odd fonts and extra blank lines.",
+    "state": "closed",
+    "url": null
+  },
+  {
+    "number": 24,
+    "title": "Video has no sound on Safari",
+    "body": "Embedded clips play silently on Safari but work in Chrome.",
+    "state": "open",
+    "url": null
+  },
+  {
+    "number": 25,
+    "title": "Links open in the wrong browser",
+    "body": "Links ignore my default browser and always use the built-in one.",
+    "state": "closed",
+    "url": null
+  },
+  {
+    "number": 26,
+    "title": "Installer fails on Windows 11",
+    "body": "Setup stops with error 0x80070005, access denied.",
+    "state": "open",
+    "url": null
+  },
+  {
+    "number": 27,
+    "title": "Profile picture does not update",
+    "body": "I changed my avatar, but others still see the old one for days.",
+    "state": "open",
+    "url": null
+  },
+  {
+    "number": 28,
+    "title": "Emoji are shown as question marks",
+    "body": "Any emoji in a comment is saved as ??.",
+    "state": "closed",
+    "url": null
+  },
+  {
+    "number": 29,
+    "title": "Screen reader skips the menu buttons",
+    "body": "VoiceOver does not announce the toolbar icons because they have no labels.",
+    "state": "open",
+    "url": null
+  },
+  {
+    "number": 30,
+    "title": "Email invitations land in spam",
+    "body": "Teammates never see the invitation because it goes to their junk folder.",
+    "state": "open",
+    "url": null
+  }
+]

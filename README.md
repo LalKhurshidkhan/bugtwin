@@ -1,1 +1,67 @@
 # bugtwin
+
+Type a bug in your own words and see the reports most like it, even when they use different words.
+
+```
+$ bugtwin search "phone crashes when I open a huge picture"
+Most similar of 30 reports in the sample data:
+
+  0.62  #1  App closes when uploading a 20 MB photo (open)
+  0.32  #3  Photo thumbnails are rotated sideways (closed)
+  ...
+```
+
+The number is a similarity score. Closer to 1 means more similar.
+
+## Install
+
+You need Python 3.10 or newer and a C++17 compiler.
+
+```bash
+python3 -m venv .venv
+```
+
+```bash
+.venv/bin/pip install ".[dev]"
+```
+
+## Use
+
+Search the built-in sample data (30 made-up reports):
+
+```bash
+.venv/bin/bugtwin search "I got billed two times"
+```
+
+Download a GitHub repository's reports, then search them:
+
+```bash
+.venv/bin/bugtwin fetch pallets/flask --limit 500
+```
+
+```bash
+.venv/bin/bugtwin search --repo pallets/flask "your bug here"
+```
+
+`fetch` takes the newest issues, open and closed. Add `--label bug` to keep only issues with that
+label. Run it again to refresh. Set `GITHUB_TOKEN` for private repositories or a higher rate limit.
+
+The first run downloads the language model (about 80 MB). After that, searches run entirely on your
+computer. The model and reports are kept in `~/.bugtwin`; set `BUGTWIN_HOME` to move them.
+
+## How it works
+
+1. **Download** (`src/bugtwin/github.py`): gets issues from GitHub, leaving out pull requests.
+2. **Convert** (`src/bugtwin/embed.py`): the all-MiniLM-L6-v2 model turns each report into 384
+   numbers, a vector. Reports about similar things get similar vectors. Only about the first 200
+   words of a report are read, and the model works best in English.
+3. **Search** (`cpp/hnsw.hpp`): a C++ engine links each vector to similar ones (an HNSW graph) and
+   follows the links towards your query, so it does not check every report. It is approximate: on
+   rare occasions it can miss a close match.
+4. **Show** (`src/bugtwin/cli.py`): prints the matches with their scores.
+
+## Test
+
+```bash
+.venv/bin/pytest
+```
