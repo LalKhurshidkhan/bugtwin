@@ -7,6 +7,8 @@ name = "bugtwin"
 version = "0.1.0"
 description = "Describe a bug in your own words and find the reports most like it"
 readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
 requires-python = ">=3.10"
 dependencies = ["numpy>=1.26", "onnxruntime>=1.17", "tokenizers>=0.15,<1"]
 

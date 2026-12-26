@@ -81,3 +81,7 @@ computer. The model and reports are kept in `~/.bugtwin`; set `BUGTWIN_HOME` to 
 ```bash
 .venv/bin/pytest
 ```
+
+## Licence
+
+[MIT](LICENSE)
