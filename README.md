@@ -13,6 +13,22 @@ Most similar of 30 reports in the sample data:
 
 The number is a similarity score. Closer to 1 means more similar.
 
+## What it does
+
+Big projects get the same bug reported many times, often in different words. One person writes "phone
+crashes when I open a huge picture" and another writes "app closes when uploading a 20 MB photo". A
+normal keyword search misses that these are the same problem.
+
+BugTwin compares what reports mean, not only the words they use. With it you can:
+
+- **Check before you report:** see whether someone has already reported your bug.
+- **Spot duplicates:** find likely copies when you look after a project's reports.
+- **Search any public GitHub project:** download its reports once, then search them on your computer.
+- **Use it your way:** on a web page in your browser, or in the terminal.
+
+Each match comes with a similarity score, and BugTwin tells you when nothing looks like a duplicate.
+The scores are a guide, so read the top few matches before deciding.
+
 ## Install
 
 You need Python 3.10 or newer and a C++17 compiler.
