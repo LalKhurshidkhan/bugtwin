@@ -25,7 +25,22 @@ python3 -m venv .venv
 .venv/bin/pip install ".[dev]"
 ```
 
-## Use
+## Use the web page
+
+```bash
+.venv/bin/bugtwin web
+```
+
+This opens BugTwin in your browser. Search from there, and download GitHub projects under "Add or
+refresh a GitHub project". Only your own computer can reach the page. Press Ctrl+C to stop it.
+
+On Linux, you can add BugTwin to your app menu:
+
+```bash
+.venv/bin/bugtwin web --add-to-menu
+```
+
+## Use the terminal
 
 Search the built-in sample data (30 made-up reports):
 
@@ -58,7 +73,8 @@ computer. The model and reports are kept in `~/.bugtwin`; set `BUGTWIN_HOME` to 
 3. **Search** (`cpp/hnsw.hpp`): a C++ engine links each vector to similar ones (an HNSW graph) and
    follows the links towards your query, so it does not check every report. It is approximate: on
    rare occasions it can miss a close match.
-4. **Show** (`src/bugtwin/cli.py`): prints the matches with their scores.
+4. **Show** (`src/bugtwin/cli.py`, `src/bugtwin/server.py`): lists the matches with their scores, in
+   the terminal or on the web page.
 
 ## Test
 

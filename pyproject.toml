@@ -20,7 +20,7 @@ bugtwin = "bugtwin.cli:main"
 where = ["src"]
 
 [tool.setuptools.package-data]
-bugtwin = ["sample_reports.json"]
+bugtwin = ["sample_reports.json", "web.html"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

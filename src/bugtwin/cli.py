@@ -4,12 +4,11 @@ from __future__ import annotations
 import argparse
 import sys
 
+from bugtwin import launcher, library, server
 from bugtwin.embed import Embedder
 from bugtwin.errors import BugTwinError
-from bugtwin.github import check_repo, download_reports
-from bugtwin.library import SAMPLE, Collection, Match, default_home, sample_reports
-
-CLOSE = 0.35  # a rough guide: below this, matches in the sample data are unrelated
+from bugtwin.github import check_repo
+from bugtwin.library import CLOSE, SAMPLE, Collection, Match, default_home, sample_reports
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -25,16 +24,19 @@ def main(argv: list[str] | None = None) -> int:
 
 def fetch(args: argparse.Namespace) -> int:
     repo = check_repo(args.repo)
-    print(f"Downloading reports from {repo}...", file=sys.stderr)
-    reports = download_reports(
-        repo, args.limit, args.label, progress=lambda n: print(f"  {n} so far", file=sys.stderr)
+    count = library.fetch(
+        default_home(), repo, Embedder(default_home()), args.limit, args.label,
+        say=lambda message: print(message, file=sys.stderr),
     )
-    if not reports:
-        raise BugTwinError(f"No matching reports found in {repo}.")
-    embedder = Embedder(default_home())
-    print(f"Converting {len(reports)} reports to vectors...", file=sys.stderr)
-    Collection.build(reports, embedder).save(default_home(), repo)
-    print(f'Saved {len(reports)} reports. Try: bugtwin search --repo {repo} "your bug"')
+    print(f'Saved {count} reports. Try: bugtwin search --repo {repo} "your bug"')
+    return 0
+
+
+def web(args: argparse.Namespace) -> int:
+    if args.add_to_menu:
+        print(f"Added BugTwin to your app menu ({launcher.add_to_menu()}).")
+        return 0
+    server.serve(default_home(), Embedder(default_home()), args.port, open_browser=not args.no_browser)
     return 0
 
 
@@ -90,6 +92,12 @@ def _parser() -> argparse.ArgumentParser:
     p.add_argument("--repo", help="a repository you have fetched (default: the sample data)")
     p.add_argument("-n", "--count", type=_positive, default=5, help="how many to show (default 5)")
     p.set_defaults(run=search)
+
+    p = commands.add_parser("web", help="open BugTwin as a page in your browser")
+    p.add_argument("--port", type=int, default=8642, help="local port to use (default 8642)")
+    p.add_argument("--no-browser", action="store_true", help="do not open the browser")
+    p.add_argument("--add-to-menu", action="store_true", help="add BugTwin to the Linux app menu, then exit")
+    p.set_defaults(run=web)
     return parser
 
 

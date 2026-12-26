@@ -5,6 +5,7 @@ import json
 import os
 import shutil
 import tempfile
+from collections.abc import Callable
 from dataclasses import dataclass
 from importlib import resources
 from pathlib import Path
@@ -12,8 +13,10 @@ from pathlib import Path
 from bugtwin._engine import HnswIndex
 from bugtwin.embed import report_text
 from bugtwin.errors import BugTwinError
+from bugtwin.github import download_reports
 
 SAMPLE = "sample"
+CLOSE = 0.35  # a rough guide: below this, matches in the sample data are unrelated
 
 
 @dataclass
@@ -48,7 +51,7 @@ class Collection:
         return [Match(score, self.reports[i]) for i, score in hits]
 
     def save(self, home: Path, name: str) -> None:
-        folder = _folder(home, name)
+        folder = folder_for(home, name)
         folder.parent.mkdir(parents=True, exist_ok=True)
         temp = Path(tempfile.mkdtemp(dir=folder.parent, prefix=".new-"))
         try:
@@ -62,7 +65,7 @@ class Collection:
 
     @classmethod
     def load(cls, home: Path, name: str) -> Collection:
-        folder = _folder(home, name)
+        folder = folder_for(home, name)
         if not folder.is_dir():
             raise BugTwinError(f"No reports saved for {name} yet. Run: bugtwin fetch {name}")
         try:
@@ -75,5 +78,25 @@ class Collection:
         return cls(reports, index)
 
 
-def _folder(home: Path, name: str) -> Path:
+def saved_repos(home: Path) -> list[str]:
+    """The repositories that have been fetched. Owner names cannot contain an underscore."""
+    folders = (home / "reports").glob("*__*/index.bin")
+    return sorted(f.parent.name.replace("__", "/", 1) for f in folders if f.parent.name[0] != ".")
+
+
+def fetch(
+    home: Path, repo: str, embedder, limit: int, label: str | None = None,
+    say: Callable[[str], None] = lambda message: None,
+) -> int:
+    """Download a repository's reports, index them and save them. Returns how many."""
+    say(f"Downloading reports from {repo}...")
+    reports = download_reports(repo, limit, label, progress=lambda n: say(f"Downloaded {n} reports so far..."))
+    if not reports:
+        raise BugTwinError(f"No matching reports found in {repo}.")
+    say(f"Converting {len(reports)} reports to vectors...")
+    Collection.build(reports, embedder).save(home, repo)
+    return len(reports)
+
+
+def folder_for(home: Path, name: str) -> Path:
     return home / "reports" / name.replace("/", "__")

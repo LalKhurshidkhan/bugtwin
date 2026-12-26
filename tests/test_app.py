@@ -1,7 +1,7 @@
 """The whole path with the real language model (downloaded on the first run)."""
 import pytest
 
-from bugtwin import cli
+from bugtwin import cli, library
 from bugtwin.embed import Embedder, report_text
 from bugtwin.library import Collection, default_home, sample_reports
 
@@ -45,7 +45,7 @@ def test_fetch_then_search(monkeypatch, tmp_path, capsys, embedder):
     report = {"number": 7, "title": "Bad\x1b[2J title", "body": "", "state": "open", "url": "https://x/7"}
     monkeypatch.setenv("BUGTWIN_HOME", str(tmp_path))
     monkeypatch.setattr(cli, "Embedder", lambda home: embedder)
-    monkeypatch.setattr(cli, "download_reports", lambda *a, **k: [report])
+    monkeypatch.setattr(library, "download_reports", lambda *a, **k: [report])
     assert cli.main(["search", "--repo", "a/b", "x"]) == 1
     assert "bugtwin fetch a/b" in capsys.readouterr().err
     assert cli.main(["fetch", "A/b"]) == 0
